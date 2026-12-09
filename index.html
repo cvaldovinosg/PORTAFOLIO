@@ -623,7 +623,8 @@ body::before{content:"";position:fixed;inset:0;z-index:149;pointer-events:none;b
 #lights{background:radial-gradient(90% 60% at 50% 0%,#050b1c 0%,#02040a 70%)!important}
 .lo1{opacity:.2}.lo2{display:none}.lo3{opacity:.45}.lcone{opacity:calc(.55 - var(--sp,0)*.5)}.lflare{display:none}
 body::before{background:radial-gradient(130% 100% at 50% 40%,transparent 45%,rgba(0,1,5,.78) 100%)!important}
-body::after{display:block!important;content:""!important;position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.62!important;mix-blend-mode:screen!important;background:url(media/textura.jpg) center/cover no-repeat!important}
+body::after{display:none!important}
+#lights::after{content:"";position:absolute;inset:0;opacity:.13;mix-blend-mode:screen;background:url(media/textura.jpg) center/cover no-repeat}
 </style>
 <script>
 /* ===== Imágenes: pega aquí rutas o data-URI por id para reemplazar las piezas de muestra ===== */
