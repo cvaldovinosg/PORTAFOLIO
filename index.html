@@ -87,7 +87,6 @@ nav.main.open{transform:none}nav.main a{padding:14px 0;border-bottom:1px solid v
     <div class="vh">
       <div class="vh-grid" aria-hidden="true"></div>
       <h1 class="vh-t"><i>[</i><span>Portafolio</span><i>]</i></h1>
-      <div class="mascot" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="burst" fill="#ef4f8f"/></svg><span>¡Hola!</span></div>
       <div class="vh-l"><p>Diseño<br>integral</p><p>Constanza<br>Valdovinos</p><p>Marketing<br>Branding · UI</p><p>Pontificia Universidad<br>Católica de Chile</p></div>
     </div>
     <div class="gal">
@@ -618,6 +617,13 @@ body::before{content:"";position:fixed;inset:0;z-index:149;pointer-events:none;b
 .card:hover .cv::after{opacity:1}
 .card .cv::before,.lam::before,.pcs figure::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 70px rgba(2,6,16,.55)}
 .card{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}.card:hover{transform:translateY(-4px);box-shadow:0 50px 80px -36px rgba(0,0,0,.95),0 0 0 1px rgba(200,220,255,.28),0 0 60px -20px rgba(110,150,255,.35),inset 0 1px 0 rgba(255,255,255,.24)}
+
+/* ===== fondo oscuro + textura de polvo de película ===== */
+.dz,.spl,.scr,#dust,.burst-bg,.fl{display:none!important}
+#lights{background:radial-gradient(90% 60% at 50% 0%,#050b1c 0%,#02040a 70%)!important}
+.lo1{opacity:.2}.lo2{display:none}.lo3{opacity:.45}.lcone{opacity:calc(.55 - var(--sp,0)*.5)}.lflare{display:none}
+body::before{background:radial-gradient(130% 100% at 50% 40%,transparent 45%,rgba(0,1,5,.78) 100%)!important}
+body::after{display:block!important;content:""!important;position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.62!important;mix-blend-mode:screen!important;background:url(media/textura.jpg) center/cover no-repeat!important}
 </style>
 <script>
 /* ===== Imágenes: pega aquí rutas o data-URI por id para reemplazar las piezas de muestra ===== */
@@ -735,13 +741,13 @@ const SLIDES=[
 const caseEl=$("#case");
 function mediaBlock(p){
   const chips=["Todos",...p.clients].map((c,i)=>`<button class="chip" aria-pressed="${i==0}" data-cf="${esc(c)}">${esc(c)}</button>`).join("");
-  const it=p.media.map(m=>{const [cl,ty,f,t,cap,sp,ra,po]=m,src="media/"+f;
+  const rk=m=>m[1]==='img'?(m[5]==='s12'?0:3):(m[6]==='r169'?1:2);const it=p.media.map((m,i)=>[m,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(x=>x[0]).map(m=>{const [cl,ty,f,t,cap,sp,ra,po]=m,src="media/"+f;
     const body=ty==="vid"?`<video controls playsinline preload="none" poster="media/${po}" src="${src}"></video>`:`<img src="${src}" alt="${esc(t)}" loading="lazy">`;
     return `<figure class="pc ${sp}" data-cl="${esc(cl)}"><div class="fr ${ra}">${body}</div><figcaption><b style="color:var(--ink)">${esc(t)}</b><br>${esc(cap)}</figcaption></figure>`}).join("");
   return `<div class="cf" role="group" aria-label="Filtrar por marca">${chips}</div><div class="pcs">${it}</div>`}
 function renderCase(p){
   const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
-  const pcs=p.pcs.map((c,k)=>{const sp=({s3:"s3",s4:"",s6:"s6",s8:"s8"})[c[2]]??"";const col=({s3:"pc s3",s4:"pc",s6:"pc s6",s8:"pc s8"})[c[2]]||"pc";const im=IMG[`${p.id}-${k+1}`];
+  const prk=c=>c[4]?(c[3]==='r169'?1:2):(c[3]==='r169'?0:3);const pcs=p.pcs.map((c,k)=>[c,k]).sort((x,y)=>prk(x[0])-prk(y[0])||x[1]-y[1]).map(([c,k])=>{const sp=({s3:"s3",s4:"",s6:"s6",s8:"s8"})[c[2]]??"";const col=({s3:"pc s3",s4:"pc",s6:"pc s6",s8:"pc s8"})[c[2]]||"pc";const im=IMG[`${p.id}-${k+1}`];
     return `<figure class="${col}" style="${c[2]==="s3"?"grid-column:span 3":""}"><div class="fr ${c[3]} ${p.art}">${im?`<img src="${im}" alt="${esc(c[0])}">`:`<div class="tt">${esc(c[0])}</div><span class="tag-s">imagen de muestra</span>`}${c[4]&&!im?`<span class="vid">Video</span><span class="play">▶</span>`:""}</div><figcaption>${esc(c[1])}</figcaption></figure>`}).join("");
   const spec=(p.spec||[]).map(s=>`<section><h4>${esc(s[0])}</h4><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("");
   caseEl.innerHTML=`<div class="ch"><div class="wrap"><a class="back" href="#trabajos">← Todos los trabajos</a><p class="ck">(${p.cat})</p><h1 style="font-size:clamp(28px,${p.title.length<=12?8.4:p.title.length<=18?6.2:4.8}vw,${p.title.length<=12?124:p.title.length<=18?92:72}px)">[&nbsp;${esc(p.title)}&nbsp;]</h1><div class="vh-l"><p>${p.cat}</p><p>${esc(p.sub)}</p></div><div class="ch-art ${p.art}">${p.cov?`<img src="${p.cov}" alt="" style="object-position:${p.pos||"50% 50%"}">`:`<div class="cv-t">${esc(p.title)}</div>`}</div></div></div>
@@ -865,7 +871,7 @@ function make(it){
  return svg}
 const C={pink:["#dbe8ff","#6f86b8"],pinkF:["#f1f6ff","#7f95c4"],yel:["#ffffff","#8fa3cf"],yelF:["#ffffff","#a9bbdd"],red:["#d9fff7","#5f9a9a"],blue:["#9db8ff","#2c4a96"],green:["#d9fff7","#7f95c4"],ink:["#e8f1ff","#e8f1ff"],gold:["#ffffff","#8fa3cf"]};
 window.__C=C;
-function host(el,items){if(!el||el.querySelector(":scope > .dz"))return;el.classList.add("dh");const z=document.createElement("div");z.className="dz";z.setAttribute("aria-hidden","true");items.forEach(i=>z.appendChild(make(i)));el.prepend(z)}
+function host(el,items){return;if(!el||el.querySelector(":scope > .dz"))return;el.classList.add("dh");const z=document.createElement("div");z.className="dz";z.setAttribute("aria-hidden","true");items.forEach(i=>z.appendChild(make(i)));el.prepend(z)}
 window.__deco={host,make};
 // ---- colocación (minimalista, formas de luz) ----
 host(document.querySelector(".vh"),[
@@ -932,7 +938,7 @@ const R=(a,b)=>a+Math.random()*(b-a);
 // 1) polvo de luz interactivo (canvas)
 const cv=document.createElement("canvas");cv.id="dust";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
 const g=cv.getContext("2d");let W,H,dpr=Math.min(devicePixelRatio||1,2),P=[],mx=-999,my=-999;
-function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);const n=W<700?8:18;P=Array.from({length:n},()=>({x:R(0,W),y:R(0,H),r:R(.5,1.9),z:R(.2,1),vx:R(-.08,.08),vy:R(-.12,-.02),ph:R(0,6.28),sp:R(.4,1.4)}))}
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);const n=0;P=Array.from({length:n},()=>({x:R(0,W),y:R(0,H),r:R(.5,1.9),z:R(.2,1),vx:R(-.08,.08),vy:R(-.12,-.02),ph:R(0,6.28),sp:R(.4,1.4)}))}
 rs();addEventListener("resize",rs);
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});
 addEventListener("pointerleave",()=>{mx=my=-999});
@@ -951,7 +957,7 @@ function cloud(){const n=R(160,420)|0,s=R(120,360),svg=document.createElementNS(
  let o="";const cx=R(30,70),cy=R(30,70),sx=R(10,26),sy=R(10,26);for(let i=0;i<n;i++){const a=R(0,6.283),r=Math.sqrt(-2*Math.log(Math.random()+1e-6)),x=cx+Math.cos(a)*r*sx*.5,y=cy+Math.sin(a)*r*sy*.5;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R(.25,.9).toFixed(2)}" fill="${Math.random()<.2?"#ffffff":"#b9cff7"}" opacity="${R(.4,1).toFixed(2)}"/>`}
  svg.innerHTML=o;return svg}
 function scratch(){const d=document.createElement("i");d.className="scr";d.style.cssText=`width:${R(50,240)}px;left:${R(0,95)}%;top:${R(0,100)}%;rotate:${R(-70,70)}deg;opacity:${R(.25,.7)};--t:${R(24,44)}s;--d:${-R(0,20)}s;--dx:${R(-30,30)}px;--dy:${R(-20,20)}px`;return d}
-function sprinkle(host,nc,ns){if(!host)return;let z=host.querySelector(":scope > .dz");if(!z){host.classList.add("dh");z=document.createElement("div");z.className="dz";z.setAttribute("aria-hidden","true");host.prepend(z)}
+function sprinkle(host,nc,ns){return;if(!host)return;let z=host.querySelector(":scope > .dz");if(!z){host.classList.add("dh");z=document.createElement("div");z.className="dz";z.setAttribute("aria-hidden","true");host.prepend(z)}
  for(let i=0;i<nc;i++)z.appendChild(cloud());for(let i=0;i<ns;i++)z.appendChild(scratch())}
 [[".vh",3,4],[".gal",2,3],[".ix",2,3],["#trabajos .wrap",5,6],["#sobre-mi .ab",3,4],["#contacto .ct",3,4]].forEach(([q,a,b])=>sprinkle(document.querySelector(q),a,b));
 const ce=document.getElementById("case");
