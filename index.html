@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constanza Valdovinos · Portafolio Digital</title>
-<meta name="claude:search" content="Portafolio digital navegable de una diseñadora integral: portada con serie fotográfica, sobre mí, grilla de proyectos filtrable y páginas de caso (diseño gráfico, diseño integrado, branding) con contacto. Estilo editorial tipo galería de Behance, responsive para web y móvil.">
+<meta name="claude:search" content="Portafolio digital navegable de una diseñadora integral: sobre mí, grilla de proyectos filtrable y páginas de caso (diseño gráfico, branding) con contacto. Estilo editorial tipo galería de Behance, responsive para web y móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&family=Archivo:wdth,wght@100..125,100..900&family=Instrument+Serif:ital@1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -90,12 +90,6 @@ nav.main.open{transform:none}nav.main a{padding:14px 0;border-bottom:1px solid v
       <h1 class="vh-t"><i>[</i><span>Portafolio</span><i>]</i></h1>
       <div class="vh-l"><p>Diseño<br>integral</p><p>Constanza<br>Valdovinos</p><p>Marketing<br>Branding · UI</p><p>Pontificia Universidad<br>Católica de Chile</p></div>
     </div>
-    <div class="gal">
-      <div class="gal-track" id="galT" tabindex="0" aria-label="Fotografía Digital: marchas en Santiago"></div>
-      <div class="gal-cap"><span>Fotografía Digital · Marchas en Santiago | 2023 – 2024</span>
-        <div class="arrows"><span id="galN" style="align-self:center;margin-right:8px">1/5</span>
-        <button class="arr" id="galP" aria-label="Anterior">←</button><button class="arr" id="galX" aria-label="Siguiente">→</button></div></div>
-    </div>
   </div>
   <div class="ix wrap">
     <svg class="fl l" viewBox="0 0 100 100" aria-hidden="true"><path class="burst" fill="#f8bccb"/></svg>
@@ -104,9 +98,8 @@ nav.main.open{transform:none}nav.main a{padding:14px 0;border-bottom:1px solid v
     <ol>
       <li><a href="#salcobrand"><span>(01)</span><b>Salcobrand y clientes</b></a></li>
       <li><a href="#trabajos"><span>(02)</span><b>Diseño gráfico</b></a></li>
-      <li><a href="#diseno-integrado"><span>(03)</span><b>Diseño integrado</b></a></li>
-      <li><a href="#uniformes"><span>(04)</span><b>Branding</b></a></li>
-      <li><a href="#contacto"><span>(05)</span><b>Contacto</b></a></li>
+      <li><a href="#uniformes"><span>(03)</span><b>Branding</b></a></li>
+      <li><a href="#contacto"><span>(04)</span><b>Contacto</b></a></li>
     </ol>
     <a class="pill" href="#trabajos">Ver trabajos ↓</a>
   </div>
@@ -629,11 +622,13 @@ body::after{display:none!important}
 </style>
 <script>
 /* ===== Imágenes: pega aquí rutas o data-URI por id para reemplazar las piezas de muestra ===== */
-const IMG = {"retrato": "media/site/retrato.jpg", "soul-1": "media/soul/debate.jpg", "soul-3": "media/soul/presencia-digital.jpg", "soul-4": "media/soul/sentimiento-positivo.jpg", "soul-5": "media/soul/zohran.jpg", "soul-6": "media/soul/estrategia.jpg", "soul-7": "media/soul/resultados.jpg", "salmonchile-1": "media/salmonchile/regiones.jpg", "salmonchile-2": "media/salmonchile/laqua-portada.jpg", "salmonchile-3": "media/salmonchile/laqua-conversacion.jpg", "salmonchile-4": "media/salmonchile/laqua-panel.jpg", "salmonchile-5": "media/salmonchile/laqua-evento.jpg", "panini-1": "media/panini/spiderman.jpg", "panini-2": "media/panini/sabias-que-hulk.jpg", "gin-elemental-1": "media/gin-elemental/juntas.jpg", "gin-elemental-2": "media/gin-elemental/enciende.jpg", "bobibobi-1": "media/bobibobi/vasos-merch.jpg", "bobibobi-4": "media/bobibobi/bebidas.jpg", "bobibobi-5": "media/bobibobi/ano-nuevo-chino.jpg", "bobibobi-6": "media/bobibobi/colaboraciones.jpg", "bobibobi-7": "media/bobibobi/dia-de-la-mujer.jpg", "bobibobi-8": "media/bobibobi/cine-1.jpg", "bobibobi-9": "media/bobibobi/cine-2.jpg", "bobibobi-10": "media/bobibobi/cine-3.jpg", "bobibobi-11": "media/bobibobi/cine-5.jpg", "bobibobi-12": "media/bobibobi/cine-7.jpg", "scalex-2": "media/scalex/afp.jpg", "scalex-3": "media/scalex/expandiendo.jpg", "scalex-4": "media/scalex/jaime-herrera.jpg", "deepcode-1": "media/deepcode/software.jpg", "deepcode-2": "media/deepcode/cloudflare.jpg"};
-const VID = {"soul-2": ["media/soul/video.mp4", "media/soul/video.jpg"], "bobibobi-2": ["media/bobibobi/bobi-boom.mp4", "media/bobibobi/bobi-boom.jpg"], "bobibobi-3": ["media/bobibobi/nuestros-cafe.mp4", "media/bobibobi/nuestros-cafe.jpg"], "scalex-1": ["media/scalex/video.mp4", "media/scalex/video.jpg"]};
+const ALT = {"media/vasos-merch.jpg": "media/bobibobi/vasos-merch.jpg", "media/ano-nuevo-chino.jpg": "media/bobibobi/ano-nuevo-chino.jpg", "media/colaboraciones.jpg": "media/bobibobi/colaboraciones.jpg", "media/dia-de-la-mujer.jpg": "media/bobibobi/dia-de-la-mujer.jpg", "media/cine-1.jpg": "media/bobibobi/cine-1.jpg", "media/cine-2.jpg": "media/bobibobi/cine-2.jpg", "media/cine-3.jpg": "media/bobibobi/cine-3.jpg", "media/nuestros-cafe.mp4": "media/bobibobi/nuestros-cafe.mp4", "media/uniformes-lamina.jpg": "media/branding/uniformes-lamina.jpg", "media/cupones-lamina.jpg": "media/branding/cupones-lamina.jpg"};
+function fb(el){const k=el.getAttribute("src").split("#")[0],a=ALT[k];if(a&&!el.dataset.fb){el.dataset.fb=1;el.src=a+(el.src.includes("#")?"#t=0.3":"");return}const f=el.closest("figure");if(f)f.remove();else el.style.display="none"}
+const IMG = {"retrato": "media/site/retrato.jpg", "soul-1": "media/soul/debate.jpg", "soul-3": "media/soul/presencia-digital.jpg", "soul-4": "media/soul/sentimiento-positivo.jpg", "soul-5": "media/soul/zohran.jpg", "soul-6": "media/soul/estrategia.jpg", "soul-7": "media/soul/resultados.jpg", "salmonchile-1": "media/salmonchile/regiones.jpg", "salmonchile-2": "media/salmonchile/laqua-portada.jpg", "salmonchile-3": "media/salmonchile/laqua-conversacion.jpg", "salmonchile-4": "media/salmonchile/laqua-panel.jpg", "salmonchile-5": "media/salmonchile/laqua-evento.jpg", "gin-elemental-1": "media/gin-elemental/juntas.jpg", "gin-elemental-2": "media/gin-elemental/enciende.jpg", "scalex-2": "media/scalex/afp.jpg", "scalex-3": "media/scalex/expandiendo.jpg", "scalex-4": "media/scalex/jaime-herrera.jpg", "deepcode-1": "media/deepcode/software.jpg", "deepcode-2": "media/deepcode/cloudflare.jpg", "panini-2": "media/panini/spiderman.jpg", "panini-3": "media/cruzados.jpg", "panini-5": "media/panini/sabias-que-hulk.jpg", "bobibobi-1": "media/vasos-merch.jpg", "bobibobi-4": "media/bobibobi/bebidas.jpg", "bobibobi-5": "media/ano-nuevo-chino.jpg", "bobibobi-6": "media/colaboraciones.jpg", "bobibobi-7": "media/dia-de-la-mujer.jpg", "bobibobi-8": "media/cine-1.jpg", "bobibobi-9": "media/cine-2.jpg", "bobibobi-10": "media/cine-3.jpg", "bobibobi-11": "media/bobibobi/cine-5.jpg", "bobibobi-12": "media/bobibobi/cine-7.jpg"};
+const VID = {"soul-2": ["media/soul/video.mp4", "media/soul/video.jpg"], "scalex-1": ["media/scalex/video.mp4", "media/scalex/video.jpg"], "panini-1": ["media/Reel-1080x1920.mp4", null], "panini-4": ["media/Reel Portadas-1080x1920.mp4", null], "bobibobi-2": ["media/bobibobi/bobi-boom.mp4", "media/bobibobi/bobi-boom.jpg"], "bobibobi-3": ["media/nuestros-cafe.mp4", "media/bobibobi/nuestros-cafe.jpg"]};
 
 const ORIG="https://readymag.website/u1639185170/6041894/";
-const CATS=["Todos","Salcobrand y clientes","Diseño gráfico","Diseño integrado","Branding"];
+const CATS=["Todos","Salcobrand y clientes","Diseño gráfico","Branding"];
 const P=[
 {id:"salcobrand",cat:"Salcobrand y clientes",art:"a-sb",w:"w12",title:"Salcobrand y clientes",sub:"Campañas, banners, mailing y videos para marcas en Salcobrand",cov:"media/salcobrand/vogue.jpg",
  desc:"Piezas para campañas de Salcobrand y sus marcas: lanzamientos, banners web, mailing a empresas y videos cortos para redes y pantallas, en formatos cuadrado, vertical y horizontal.",
@@ -680,12 +675,12 @@ const P=[
 {id:"panini",cov:"media/panini/spiderman.jpg",pos:"50% 42%",cat:"Diseño gráfico",art:"a-panini",w:"",title:"Panini",sub:"Panini Comics · Panini Point",
  desc:"Contenido para redes de Panini: anuncios de actividades, dinámicas con la comunidad y destacados de catálogo, en formato estático y video vertical.",
  info:[["Cliente","Panini"],["Entregables","Posts y videos verticales para redes"]],
- pcs:[["¿Cuál es tu Spider-Man favorito?", "Post de comunidad", "s4", "r45"], ["¿Sabías qué...? Hulk", "Post de catálogo", "s4", "r916"]]},
+ pcs:[["Reel · Panini Point", "Video vertical", "s4", "r916", "v"], ["¿Cuál es tu Spider-Man favorito?", "Post de comunidad", "s4", "r45"], ["¡Cruzados! ¿En qué año clasificó la UC a la final de la Copa Libertadores?", "Post de trivia", "s4", "r45"], ["Las portadas más tiernas que tenemos en Panini", "Video · catálogo", "s4", "r916", "v"], ["¿Sabías qué...? Hulk", "Post de catálogo", "s4", "r916"]]},
 {id:"gin-elemental",cov:"media/gin-elemental/enciende.jpg",pos:"50% 58%",cat:"Diseño gráfico",art:"a-gin",w:"w8",title:"Gin Elemental",sub:"Gin Elemental Fuego",
  desc:"Campaña de contenido para redes de una marca de gin: fotografía de ambiente, mensajes de marca y video de producto.",
  info:[["Cliente","Gin Elemental"],["Entregables","Contenido para redes, video"]],
  pcs:[["Las mejores juntas siempre comienzan con un gin que rompe el hielo", "Contenido para redes", "s6", "r45"], ["Un gin que enciende más que la conversación", "Contenido para redes", "s6", "r45"]]},
-{id:"bobibobi",cov:"media/bobibobi/vasos-merch.jpg",pos:"50% 50%",cat:"Diseño gráfico",art:"a-bobi",w:"",title:"BobiBobi",sub:"Contenido para redes y pantallas en tienda",
+{id:"bobibobi",cov:"media/vasos-merch.jpg",pos:"50% 50%",cat:"Diseño gráfico",art:"a-bobi",w:"",title:"BobiBobi",sub:"Contenido para redes y pantallas en tienda",
  desc:"Gráfica y piezas animadas para una marca de té de burbujas: fechas especiales, lanzamientos de vasos y merch, promociones y video para pantallas en tienda.",
  info:[["Cliente","BobiBobi"],["Entregables","Contenido para redes y pantallas en tienda"]],
  pcs:[["Vasos & merch nuevos · Capybaras en BobiBobi", "Collage de promociones", "s12", "r241"], ["Bobi Boom · Té claro, Maracuyá, Piña, Pops de frutilla", "Video · lanzamiento de bebidas", "s8", "r169", "v"], ["Nuestros café", "Video · pantallas en tienda", "s4", "r916", "v"], ["Bebidas de la carta", "Fotografía de producto", "s8", "r1610"], ["Feliz Año Nuevo Chino", "Post de fecha especial", "s4", "r916"], ["¿Quieres aparecer en nuestro contenido?", "Historia · colaboraciones y canje", "s4", "r916"], ["Día Internacional de la Mujer", "Post de fecha especial", "s4", "r916"], ["Día mundial del cine", "Serie · 8 de febrero", "s4", "r45"], ["Lágrimas de Diosa · Musicales", "Serie · 8 de febrero", "s4", "r45"], ["BobiBobi Clásicos", "Serie · 8 de febrero", "s4", "r45"], ["Bobi Tigre · Comedias", "Serie · 8 de febrero", "s4", "r45"], ["Bobi Americano · Terror", "Serie · 8 de febrero", "s4", "r45"]]},
@@ -697,17 +692,13 @@ const P=[
  desc:"Publicaciones de contenido para redes de una empresa de desarrollo de software: opinión sobre el sector y noticias tecnológicas.",
  info:[["Cliente", "deepcode"], ["Entregables", "Publicaciones para redes"]],
  pcs:[["¿Tu negocio se adapta al software o el software se adapta a tu negocio?", "Publicación", "s6", "r45"], ["Se cae Cloudflare y las empresas descubren su dependencia", "Publicación", "s6", "r45"]]},
-{id:"diseno-integrado",cat:"Diseño integrado",art:"a-int",w:"w8",title:"Diseño Integrado",sub:"Automatizaciones para procesos creativos",ext:"integrado/",
- desc:"Proyecto personal de automatización de procesos creativos para equipos de diseño.",
- info:[["Herramientas","Make · Figma · Airtable · Diseño"],["Ejes","Comunicación · Tiempo · Identidad visual · Equipo · Herramientas"]],
- slides:true,pcs:[]},
-{id:"uniformes",cov:"media/branding/uniformes-lamina.jpg",pos:"50% 4%",lam:"media/branding/uniformes-lamina.jpg",cat:"Branding",art:"a-uni",w:"",title:"BobiBobi Uniformes",sub:"Departamento de Marketing",
+{id:"uniformes",cov:"media/uniformes-lamina.jpg",pos:"50% 4%",lam:"media/uniformes-lamina.jpg",cat:"Branding",art:"a-uni",w:"",title:"BobiBobi Uniformes",sub:"Departamento de Marketing",
  desc:"Propuesta de rediseño de uniformes para trabajadores en locales BOBIBOBI. Se establecen 2 diseños: uno para teristas en tienda, quienes pueden ser más propensos a mancharse en turno, y otro para los gerentes de tienda.",
  info:[["Cliente","BobiBobi"],["Área","Departamento de Marketing"],["Entregables","Láminas de uniformes y mockups"]],
  pal:["#d61016","#353535","#191919","#ffffff"],
  spec:[["Gerentes de tienda · polera blanca, pechera negra",["Red: nylon / poliéster","Jockey gris/negro: tela lona, bordado","Polera piqué: algodón + poliéster, cuello y puño tela RIB","Delantal de peto: poliéster impermeable, estampado por sublimación","Pantalones grises: tejido canvas, algodón + poliéster"]],["Teristas · polera negra, pechera roja",["Red negra: nylon / poliéster","Jockey gris/negro: tela lona, bordado","Polera piqué: algodón + poliéster, cuello y puño tela RIB","Delantal de peto: poliéster impermeable, estampado por sublimación","Pantalones negros: tejido canvas, algodón + poliéster"]]],
  pcs:[]},
-{id:"cupones",cov:"media/branding/cupones-lamina.jpg",pos:"50% 6%",lam:"media/branding/cupones-lamina.jpg",cat:"Branding",art:"a-cup",w:"w8",title:"Cupones Digitales",sub:"Sitio web · QR · Cuponera",
+{id:"cupones",cov:"media/cupones-lamina.jpg",pos:"50% 6%",lam:"media/cupones-lamina.jpg",cat:"Branding",art:"a-cup",w:"w8",title:"Cupones Digitales",sub:"Sitio web · QR · Cuponera",
  desc:"Proyecto enfocado en la visualización y navegación del sistema de la cuponera digital. Funciones actuales: cupones de regalo para clientes, utilizados en eventos, concursos y dinámicas con seguidores; canje para colaboradores e influencers involucrados en producciones de la marca.",
  info:[["Cliente","BobiBobi"],["Entregables","Landing de canje, wireframe, cupón con QR"],["Resultado esperado","Opción más sustentable y ágil de distribuir, con seguimiento de canjes y vida útil de los cupones"]],
  spec:[["Landing de canje · wireframe",["Título descriptivo / informativo que denomina la acción","Formulario identificador y diferenciador canje / premio","Mensajes informativos en la etapa previa a la solicitud"]],["Cupón digital",["Código QR único por persona registrada, legible desde cualquier dispositivo","Archivo descargable en PDF / JPEG","Valores canjeables: 1 bebida M gratis · 50% dcto · 25% dcto"]]],
@@ -723,18 +714,11 @@ document.querySelectorAll(".burst").forEach(p=>{p.setAttribute("d",burst());p.se
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const cls=s=>s.replace(/^s(\d+)$/,(m,n)=>"s"+n);
 
-/* galería de portada */
-$("#galT").innerHTML=GAL.map((t,i)=>`<div class="gal-it">${IMG["marcha-"+(i+1)]?`<img src="${IMG["marcha-"+(i+1)]}" alt="${t}">`:`<div class="g g${i+1}"></div><span class="tag-s">imagen de muestra</span>`}<span class="n">0${i+1}</span></div>`).join("");
-const gt=$("#galT"),gn=$("#galN");
-const go=d=>{gt.scrollBy({left:d*gt.clientWidth,behavior:"smooth"})};
-$("#galP").onclick=()=>go(-1);$("#galX").onclick=()=>go(1);
-gt.addEventListener("scroll",()=>{gn.textContent=(Math.round(gt.scrollLeft/gt.clientWidth)+1)+"/"+GAL.length},{passive:true});
-gt.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 $("#mq").innerHTML=[...CLIENTS,...CLIENTS].map(c=>`<span>${c}</span><span>✺</span>`).join("");
 if(IMG.retrato)$("#portrait").innerHTML=`<img src="${IMG.retrato}" alt="Constanza Valdovinos">`;
 
 /* grilla de proyectos */
-function cover(p){if(p.cov)return `<div class="cv ${p.art}"><img src="${p.cov}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${p.pos||"50% 50%"}"></div>`;return `<div class="cv ${p.art}"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:7%;font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:clamp(24px,3.6vw,56px);text-transform:uppercase;overflow-wrap:anywhere">${IMG[p.id+"-cover"]?"":esc(p.title)}</div>${IMG[p.id+"-cover"]?`<img src="${IMG[p.id+"-cover"]}" alt="" style="width:100%;height:100%;object-fit:cover">`:""}</div>`}
+function cover(p){if(p.cov)return `<div class="cv ${p.art}"><img src="${p.cov}" onerror="fb(this)" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${p.pos||"50% 50%"}"></div>`;return `<div class="cv ${p.art}"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:7%;font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:clamp(24px,3.6vw,56px);text-transform:uppercase;overflow-wrap:anywhere">${IMG[p.id+"-cover"]?"":esc(p.title)}</div>${IMG[p.id+"-cover"]?`<img src="${IMG[p.id+"-cover"]}" alt="" style="width:100%;height:100%;object-fit:cover">`:""}</div>`}
 $("#grid").innerHTML=P.map((p,i)=>`<a class="card ${p.w}" href="#${p.id}" data-cat="${p.cat}">${cover(p)}<div class="meta"><div><small class="no">(0${i+1})</small><h3>${esc(p.title)}</h3><p>${p.cat} · ${esc(p.sub)}</p></div><span class="go" aria-hidden="true">→</span></div></a>`).join("");
 $("#chips").innerHTML=CATS.map((c,i)=>`<button class="chip" aria-pressed="${i==0}" data-f="${c}">${c}</button>`).join("");
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
@@ -759,12 +743,12 @@ function mediaBlock(p){
 function renderCase(p){
   const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
   const prk=c=>c[4]?(/r169|r241/.test(c[3])?1:2):(/r169|r241/.test(c[3])?0:3);const pcs=p.pcs.map((c,k)=>[c,k]).sort((x,y)=>prk(x[0])-prk(y[0])||x[1]-y[1]).map(([c,k])=>{const sp=({s3:"s3",s4:"",s6:"s6",s8:"s8",s12:"s12"})[c[2]]??"";const col=({s3:"pc s3",s4:"pc",s6:"pc s6",s8:"pc s8",s12:"pc s12"})[c[2]]||"pc";const im=IMG[`${p.id}-${k+1}`];
-    return `<figure class="${col}" style="${c[2]==="s3"?"grid-column:span 3":""}"><div class="fr ${c[3]} ${p.art}">${VID[`${p.id}-${k+1}`]?`<video controls playsinline preload="metadata" poster="${VID[`${p.id}-${k+1}`][1]}" src="${VID[`${p.id}-${k+1}`][0]}"></video>`:im?`<img src="${im}" alt="${esc(c[0])}">`:`<div class="tt">${esc(c[0])}</div><span class="tag-s">imagen de muestra</span>`}${c[4]&&!im&&!VID[`${p.id}-${k+1}`]?`<span class="vid">Video</span><span class="play">▶</span>`:""}</div><figcaption>${esc(c[1])}</figcaption></figure>`}).join("");
+    return `<figure class="${col}" style="${c[2]==="s3"?"grid-column:span 3":""}"><div class="fr ${c[3]} ${p.art}">${VID[`${p.id}-${k+1}`]?`<video controls playsinline preload="metadata" ${VID[`${p.id}-${k+1}`][1]?`poster="${VID[`${p.id}-${k+1}`][1]}"`:""} src="${VID[`${p.id}-${k+1}`][0]}#t=0.3" onerror="fb(this)"></video>`:im?`<img src="${im}" alt="${esc(c[0])}" onerror="fb(this)">`:`<div class="tt">${esc(c[0])}</div><span class="tag-s">imagen de muestra</span>`}${c[4]&&!im&&!VID[`${p.id}-${k+1}`]?`<span class="vid">Video</span><span class="play">▶</span>`:""}</div><figcaption>${esc(c[1])}</figcaption></figure>`}).join("");
   const spec=(p.spec||[]).map(s=>`<section><h4>${esc(s[0])}</h4><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("");
-  caseEl.innerHTML=`<div class="ch"><div class="wrap"><a class="back" href="#trabajos">← Todos los trabajos</a><p class="ck">(${p.cat})</p><h1 style="font-size:clamp(28px,${p.title.length<=12?8.4:p.title.length<=18?6.2:4.8}vw,${p.title.length<=12?124:p.title.length<=18?92:72}px)">[&nbsp;${esc(p.title)}&nbsp;]</h1><div class="vh-l"><p>${p.cat}</p><p>${esc(p.sub)}</p></div><div class="ch-art ${p.art}">${p.cov?`<img src="${p.cov}" alt="" style="object-position:${p.pos||"50% 50%"}">`:`<div class="cv-t">${esc(p.title)}</div>`}</div></div></div>
+  caseEl.innerHTML=`<div class="ch"><div class="wrap"><a class="back" href="#trabajos">← Todos los trabajos</a><p class="ck">(${p.cat})</p><h1 style="font-size:clamp(28px,${p.title.length<=12?8.4:p.title.length<=18?6.2:4.8}vw,${p.title.length<=12?124:p.title.length<=18?92:72}px)">[&nbsp;${esc(p.title)}&nbsp;]</h1><div class="vh-l"><p>${p.cat}</p><p>${esc(p.sub)}</p></div><div class="ch-art ${p.art}">${p.cov?`<img src="${p.cov}" onerror="fb(this)" alt="" style="object-position:${p.pos||"50% 50%"}">`:`<div class="cv-t">${esc(p.title)}</div>`}</div></div></div>
   <div class="wrap"><div class="cb"><aside>${p.info.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join("")}${p.pal?`<div><b>Paleta</b><span class="pal">${p.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join("")}</span></div>`:""}</aside>
   <div><p class="lead">${esc(p.desc)}</p>${spec?`<div class="spec">${spec}</div>`:""}</div></div>
-  ${p.media?mediaBlock(p):p.slides?`<div class="sl" tabindex="0" aria-label="Láminas del proyecto">${SLIDES.map(s=>`<div>${s}</div>`).join("")}</div><div style="height:34px"></div>`:p.lam?`<figure class="lam"><img src="${p.lam}" alt="${esc(p.title)}"></figure>`:`<div class="pcs">${pcs}</div>`}
+  ${p.media?mediaBlock(p):p.slides?`<div class="sl" tabindex="0" aria-label="Láminas del proyecto">${SLIDES.map(s=>`<div>${s}</div>`).join("")}</div><div style="height:34px"></div>`:p.lam?`<figure class="lam"><img src="${p.lam}" alt="${esc(p.title)}" onerror="fb(this)"></figure>`:`<div class="pcs">${pcs}</div>`}
   <div class="nx"><a href="#${pr.id}"><small>← Anterior</small><b>${esc(pr.title)}</b></a><a class="r" href="#${nx.id}"><small>Siguiente →</small><b>${esc(nx.title)}</b></a></div></div>`;
 }
 
