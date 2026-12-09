@@ -1,13 +1,11 @@
 # Portafolio digital · Constanza Valdovinos
 
-Sitio estático (HTML, CSS y JS en `index.html`; videos e imágenes en `media/`).
+Sitio estático: `index.html` y la carpeta `media/` (ordenada por proyecto: `salcobrand/`, `soul/`, `bobibobi/`, `scalex/`, etc.).
 
 ## Publicar en GitHub Pages
-1. Crea un repositorio nuevo en GitHub (por ejemplo `portafolio`).
-2. Sube el contenido de esta carpeta a la raíz del repositorio (`index.html`, `media/`, `.nojekyll`).
-3. En el repositorio: Settings > Pages > Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
-4. En uno o dos minutos queda en `https://TU-USUARIO.github.io/portafolio/`.
+1. Crea un repositorio en GitHub.
+2. Sube a la raíz del repositorio el contenido del zip: `index.html`, `media/`, `.nojekyll`.
+3. Settings > Pages > Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 
-## Reemplazar imágenes de muestra
-En `index.html`, al inicio del script, el objeto `IMG` acepta rutas por id. Ejemplos:
-`"marcha-1":"media/marcha1.jpg"`, `"retrato":"media/retrato.jpg"`, `"soul-1":"media/soul1.jpg"`, `"soul-cover":"media/soul-portada.jpg"`.
+## Cambiar o agregar piezas
+En `index.html`, cada proyecto está en el arreglo `P` y las rutas de sus imágenes y videos en los objetos `IMG` y `VID` (clave `proyecto-N`, N según el orden de la lista `pcs`). Salcobrand lee los archivos de `media/salcobrand/` desde su lista `media`.
